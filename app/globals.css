@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+/* ─── Custom properties ─── */
+@theme {
+  --color-forest: #1a3a2a;
+  --color-sage: #4a7c59;
+  --color-leaf: #6b9e74;
+  --color-cream: #f5f0e8;
+  --color-stone-custom: #c4b49a;
+  --color-earth: #8b6f47;
+  --color-bronze: #b07d3a;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+
+  /* Hero zoom keyframe */
+  --animate-hero-zoom: hero-zoom 8s ease-out forwards;
+
+  @keyframes hero-zoom {
+    from {
+      transform: scale(1.08);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+}
+
+/* ─── Base resets ─── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: #1c1c1c;
+    font-family: "Inter", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Respect user's motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ─── Utility classes used in components ─── */
+@layer utilities {
+  .text-forest {
+    color: var(--color-forest);
+  }
+  .text-sage {
+    color: var(--color-sage);
+  }
+  .text-leaf {
+    color: var(--color-leaf);
+  }
+  .text-cream {
+    color: var(--color-cream);
+  }
+  .text-earth {
+    color: var(--color-earth);
+  }
+  .text-bronze {
+    color: var(--color-bronze);
+  }
+
+  .bg-forest {
+    background-color: var(--color-forest);
+  }
+  .bg-sage {
+    background-color: var(--color-sage);
+  }
+  .bg-leaf {
+    background-color: var(--color-leaf);
+  }
+  .bg-cream {
+    background-color: var(--color-cream);
+  }
+  .bg-earth {
+    background-color: var(--color-earth);
+  }
+
+  .border-forest {
+    border-color: var(--color-forest);
+  }
+  .border-sage {
+    border-color: var(--color-sage);
+  }
+  .border-cream {
+    border-color: var(--color-cream);
+  }
+
+  .ring-forest {
+    --tw-ring-color: var(--color-forest);
+  }
+  .ring-sage {
+    --tw-ring-color: var(--color-sage);
+  }
+  .ring-cream {
+    --tw-ring-color: var(--color-cream);
+  }
+
+  .hover\:bg-sage\/80:hover {
+    background-color: color-mix(in srgb, var(--color-sage) 80%, transparent);
+  }
+  .hover\:bg-forest\/90:hover {
+    background-color: color-mix(in srgb, var(--color-forest) 90%, transparent);
+  }
+
+  .font-serif {
+    font-family: var(--font-serif);
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+}
