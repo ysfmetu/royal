@@ -24,12 +24,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           loading="lazy"
         />
 
-        {/* Temsilî proje sunumu badge */}
-        {project.isRepresentative && (
-          <div className="absolute left-3 top-3 z-10 rounded bg-forest/90 px-2 py-1 text-[10px] font-medium tracking-wide text-cream backdrop-blur-sm sm:left-4 sm:top-4">
-            Temsilî Proje Sunumu
-          </div>
-        )}
+        {/* Badges container */}
+        <div className="absolute left-3 top-3 z-10 flex flex-col gap-1.5 sm:left-4 sm:top-4">
+          {project.isRepresentative && (
+            <div className="rounded bg-forest/90 px-2 py-1 text-[10px] font-medium tracking-wide text-cream backdrop-blur-sm w-fit">
+              Temsilî Proje Sunumu
+            </div>
+          )}
+          {project.videos && project.videos.length > 0 && (
+            <div className="rounded bg-stone-900/80 px-2 py-1 text-[10px] font-medium tracking-wide text-white backdrop-blur-sm w-fit flex items-center gap-1.5">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+              Video Mevcut
+            </div>
+          )}
+        </div>
 
         {/* Strong gradient — bottom 60% for legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0a1a10]/90 via-[#0a1a10]/40 to-transparent" />

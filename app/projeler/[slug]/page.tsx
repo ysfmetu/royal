@@ -114,6 +114,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     ]
   };
 
+  if (project.videos && project.videos.length > 0) {
+    project.videos.forEach((video) => {
+      (jsonLd["@graph"] as Record<string, unknown>[]).push({
+        "@type": "VideoObject",
+        "name": video.title,
+        "description": video.description || project.title,
+        "thumbnailUrl": `${siteConfig.siteUrl}${video.poster}`,
+        "contentUrl": `${siteConfig.siteUrl}${video.src}`,
+        "isFamilyFriendly": true,
+        ...(video.duration ? { "duration": `PT${Math.round(video.duration)}S` } : {})
+      });
+    });
+  }
+
   return (
     <main>
       <script
@@ -294,6 +308,48 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     className="object-cover"
                   />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Videos */}
+      {project.videos && project.videos.length > 0 && (
+        <section className="bg-stone-50 py-16 md:py-24 border-t border-stone-200">
+          <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="SAHADAN VİDEOLAR"
+              title={
+                project.slug.includes("havuz")
+                  ? "Havuz ve Çevre Düzenlemesini Videoyla İnceleyin"
+                  : "Villa Bahçesinden Uygulama Görüntüleri"
+              }
+              description="Projemizden gerçek saha içi uygulama ve tamamlanma görüntüleri."
+            />
+            <div className={`mt-12 grid gap-8 ${project.videos.length === 1 ? 'grid-cols-1 max-w-4xl mx-auto' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+              {project.videos.map((video, index) => (
+                <div key={index} className="flex flex-col overflow-hidden rounded-sm bg-white shadow-sm ring-1 ring-stone-100">
+                  <div className="relative aspect-[9/16] w-full max-w-sm mx-auto bg-stone-900 rounded-sm sm:aspect-video sm:max-w-none">
+                    <video
+                      controls
+                      playsInline
+                      preload="none"
+                      poster={video.poster}
+                      className="h-full w-full object-contain"
+                      aria-label={video.title}
+                    >
+                      <source src={video.src} type="video/mp4" />
+                      Tarayıcınız video etiketini desteklemiyor.
+                    </video>
+                  </div>
+                  <div className="p-5">
+                    <h3 className="mb-2 font-serif text-lg font-semibold text-stone-900">{video.title}</h3>
+                    {video.description && (
+                      <p className="text-sm text-stone-600">{video.description}</p>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>

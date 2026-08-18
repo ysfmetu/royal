@@ -32,6 +32,16 @@ export interface ProjectSEO {
   description: string;
 }
 
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  title: string;
+  description?: string;
+  width: number;
+  height: number;
+  duration?: number;
+}
+
 export interface Project {
   id: string; // Backward compatibility
   slug: string;
@@ -48,6 +58,7 @@ export interface Project {
   imageAlt: string; // Backward compatibility
   href: string; // Backward compatibility
   gallery: ProjectGalleryImage[];
+  videos?: ProjectVideo[];
   highlights: ProjectHighlight[];
   scope: string[];
   isRepresentative: boolean;
@@ -192,6 +203,17 @@ export const projects: Project[] = [
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-8.jpeg",
         "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 8"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/videos/projects/cankaya-havuz-ve-cevre-duzenleme/havuz-cevre-duzenleme-video-01.mp4",
+        "poster": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/video-posters/havuz-cevre-duzenleme-video-01-poster.jpg",
+        "title": "Çankaya Havuz Uygulaması",
+        "description": "Havuz ve çevre düzenlemesinin tamamlanmış halinden bir görünüm.",
+        "width": 1920,
+        "height": 1080,
+        "duration": 51.345
       }
     ],
     "highlights": [
@@ -444,6 +466,35 @@ export const projects: Project[] = [
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-8.jpeg",
         "alt": "Çankaya Villa Bahçesi projesi detay görünümü 8"
+      }
+    ],
+    "videos": [
+      {
+        "src": "/videos/projects/cankaya-villa-bahcesi/villa-bahcesi-video-01.mp4",
+        "poster": "/images/projects/cankaya-villa-bahcesi/video-posters/villa-bahcesi-video-01-poster.jpg",
+        "title": "Villa Bahçesi ve Havuz (1)",
+        "description": "Villa bahçesi çevre düzenlemesi uygulaması detayları.",
+        "width": 1920,
+        "height": 1080,
+        "duration": 27.898
+      },
+      {
+        "src": "/videos/projects/cankaya-villa-bahcesi/villa-bahcesi-video-02.mp4",
+        "poster": "/images/projects/cankaya-villa-bahcesi/video-posters/villa-bahcesi-video-02-poster.jpg",
+        "title": "Villa Bahçesi ve Havuz (2)",
+        "description": "Villa bahçesi genel peyzaj çalışması görünümü.",
+        "width": 1920,
+        "height": 1080,
+        "duration": 21.232
+      },
+      {
+        "src": "/videos/projects/cankaya-villa-bahcesi/villa-bahcesi-video-03.mp4",
+        "poster": "/images/projects/cankaya-villa-bahcesi/video-posters/villa-bahcesi-video-03-poster.jpg",
+        "title": "Villa Bahçesi ve Havuz (3)",
+        "description": "Villanın etrafındaki bitkilendirme ve su öğesi.",
+        "width": 1920,
+        "height": 1080,
+        "duration": 17.132
       }
     ],
     "highlights": [

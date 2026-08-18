@@ -50,3 +50,9 @@ content-assets/
 royal-peyzaj-image-approvals.json
 Thumbs.db
 *.log
+incoming/
+docs/real-image-inventory.csv
+docs/real-image-inventory.md
+docs/post-integration-visual-qa.md
+docs/video-integration-report.md
+docs/published-image-audit.md
