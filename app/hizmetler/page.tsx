@@ -8,7 +8,7 @@ import { services } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "Peyzaj Hizmetleri | Royal Peyzaj",
-  description: "Tasarımdan uygulamaya, rulo çimden otomatik sulamaya kadar Ankara'daki bahçeniz için profesyonel peyzaj çözümleri sunuyoruz.",
+  description: "Ankara’daki konut ve ticari alanlar için yüzme havuzu, dekoratif su uygulamaları, yapay kaya ve sert zemin çözümleri sunuyoruz.",
   alternates: {
     canonical: "/hizmetler",
   },
@@ -82,10 +82,10 @@ export default function ServicesPage() {
               ROYAL PEYZAJ HİZMETLERİ
             </p>
             <h1 className="mb-5 font-serif text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:text-6xl lg:leading-[1.1]">
-              Bahçeniz İçin Uçtan Uca Peyzaj Çözümleri
+              Bahçe ve Dış Mekân Uygulamaları
             </h1>
             <p className="mb-8 max-w-xl text-base leading-relaxed text-white/80 md:text-lg">
-              Tasarımdan uygulamaya, çim ve sulama sistemlerinden düzenli bahçe bakımına kadar yaşam alanlarınıza özel çözümler sunuyoruz.
+              Ankara’daki konut ve ticari alanlar için yüzme havuzu, dekoratif su uygulamaları, yapay kaya ve sert zemin çözümleri sunuyoruz.
             </p>
             <Link
               href="/#iletisim"
@@ -107,7 +107,7 @@ export default function ServicesPage() {
           />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
         </div>

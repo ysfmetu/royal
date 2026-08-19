@@ -240,8 +240,8 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 divide-y divide-stone-100 border-y border-stone-100">
             {services.map((service) => (
               <Link
-                key={service.id}
-                href={service.href}
+                key={service.slug}
+                href={`/hizmetler/${service.slug}`}
                 className="group flex flex-col items-start gap-4 py-8 transition-colors hover:bg-stone-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-forest sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-6"
               >
                 <div className="max-w-3xl">

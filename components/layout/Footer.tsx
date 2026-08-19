@@ -57,7 +57,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2">
               {services.map((service) => (
-                <li key={service.id}>
+                <li key={service.slug}>
                   <Link
                     href={`/hizmetler/${service.slug}`}
                     className="text-sm text-cream/80 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cream"

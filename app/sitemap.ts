@@ -3,6 +3,8 @@ import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { articles } from "@/data/articles";
+import { MEDIA_CATEGORIES } from "@/data/media-categories";
+import { generatedMediaIndex } from "@/data/generated/media-index";
 
 const BASE_URL = siteConfig.siteUrl;
 
@@ -69,5 +71,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...articleRoutes];
+  const categoryRoutes: MetadataRoute.Sitemap = MEDIA_CATEGORIES.filter((category) => {
+    // Only include categories that have content
+    const hasContent = generatedMediaIndex.some(m => m.categories.includes(category.slug));
+    return hasContent;
+  }).map((category) => ({
+    url: `${BASE_URL}/projeler/kategori/${category.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...articleRoutes, ...categoryRoutes];
 }

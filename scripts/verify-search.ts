@@ -2,6 +2,8 @@ import { services } from "../data/services";
 import { projects } from "../data/projects";
 import { articles } from "../data/articles";
 import { faqItems } from "../data/faq";
+import { MEDIA_CATEGORIES } from "../data/media-categories";
+import { generatedMediaIndex } from "../data/generated/media-index";
 import { normalizeTurkishSearch } from "../lib/search";
 
 interface SearchResult {
@@ -26,9 +28,17 @@ function buildIndex(): SearchResult[] {
     });
   };
 
-  services.forEach((s) =>
-    add("hizmet", s.title, s.shortDescription || s.description, `/hizmetler/${s.slug}`)
-  );
+  services.forEach((s) => {
+    const keywords = [
+      s.slug === "yuzme-havuzu" ? "havuz villa havuzu havuz yapımı" : "",
+      s.slug === "selale" ? "dekoratif şelale su öğesi su ogesi" : "",
+      s.slug === "yapay-kaya" ? "dekoratif kaya havuz kayası" : "",
+      s.slug === "dis-cephe" ? "bina çevresi bina cevresi dış alan" : "",
+      s.slug === "kilit-tasi" ? "parke taşı parke tasi zemin taşı" : "",
+      s.slug === "bordur-tasi" ? "bordür bordur kenar taşı" : ""
+    ].join(" ");
+    add("hizmet", s.title, (s.shortDescription || s.description) + " " + keywords, `/hizmetler/${s.slug}`);
+  });
   projects.forEach((p) =>
     add("proje", p.title, p.location + " · " + p.projectType, `/projeler/${p.slug}`)
   );
@@ -38,6 +48,13 @@ function buildIndex(): SearchResult[] {
   faqItems.forEach((f) =>
     add("sss", f.question, f.answer.slice(0, 100) + "…", "/#sss")
   );
+  
+  MEDIA_CATEGORIES.forEach((c) => {
+    const hasContent = generatedMediaIndex.some(m => m.categories.includes(c.slug));
+    if (hasContent) {
+      add("kategori", c.name, c.description, `/projeler/kategori/${c.slug}`);
+    }
+  });
   
   const pages = [
     { title: "Ana Sayfa", href: "/" },
@@ -64,22 +81,17 @@ function searchSiteContent(query: string): SearchResult[] {
 }
 
 const queries = [
-  "cankaya",
-  "çankaya",
-  "havuz",
-  "kilit tasi",
+  "yüzme havuzu",
+  "yuzme havuzu",
+  "şelale",
+  "selale",
+  "yapay kaya",
+  "dış cephe",
+  "dis cephe",
   "kilit taşı",
-  "yuruyus yolu",
-  "yürüyüş yolu",
-  "villa bahcesi",
-  "villa bahçesi",
-  "rulo cim",
-  "sulama",
-  "bahce bakimi",
-  "peyzaj maliyeti",
-  "   ÇİM   ",
-  "GÖLBAŞI",
-  "incek"
+  "kilit tasi",
+  "bordür taşı",
+  "bordur tasi"
 ];
 
 let allPassed = true;
@@ -92,20 +104,17 @@ queries.forEach(query => {
   
   let passed = true;
   
-  // Custom checks
-  if (query.toLowerCase() === "gölbaşi" || query.toLowerCase() === "gölbaşı" || query.toLowerCase() === "incek") {
-    // Should NOT return old test projects
-    const hasOldProject = results.some(r => r.type === "proje" && (r.title.includes("Gölbaşı") || r.title.includes("İncek")));
-    if (hasOldProject) passed = false;
-  } else {
-    // Should return > 0 results for real queries
-    if (results.length === 0) passed = false;
-  }
+  // A query might return 0 if the category is empty and the word doesn't appear elsewhere.
+  // Let's check if there's any content expected for this query.
+  const categoryMatch = MEDIA_CATEGORIES.find(c => normalizeTurkishSearch(c.name) === normalizedQuery);
+  const hasContent = categoryMatch ? generatedMediaIndex.some(m => m.categories.includes(categoryMatch.slug)) : true;
+
+  if (hasContent && results.length === 0) passed = false;
 
   if (!passed) allPassed = false;
 
   console.log(`Query: '${query}' | Normalized: '${normalizedQuery}' | Results: ${results.length} | Passed: ${passed}`);
-  if (results.length > 0 && query !== "GÖLBAŞI" && query !== "incek") {
+  if (results.length > 0) {
     console.log(`  -> First result: [${results[0].type}] ${results[0].title}`);
   }
 });

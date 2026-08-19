@@ -102,7 +102,7 @@ export const articles: Article[] = [
         ]
       }
     ],
-    relatedServiceSlugs: ["peyzaj-tasarim-ve-uygulama", "bahce-duzenleme", "otomatik-sulama-sistemleri"],
+    relatedServiceSlugs: [],
     relatedArticleSlugs: ["mevsimlere-gore-bahce-bakimi", "peyzaj-maliyetini-etkileyen-faktorler"],
     faq: [
       {
@@ -183,7 +183,7 @@ export const articles: Article[] = [
         note: "Not: Ankara'nın mevsimsel sıcaklıklarına göre çimin köklenme süresi değişebilir. Özellikle sıcak yaz aylarında serilen çimin bakım hassasiyeti çok daha yüksektir."
       }
     ],
-    relatedServiceSlugs: ["rulo-cim-uygulamasi", "otomatik-sulama-sistemleri", "bahce-bakimi"],
+    relatedServiceSlugs: [],
     relatedArticleSlugs: ["otomatik-sulama-sistemi-nasil-planlanir", "mevsimlere-gore-bahce-bakimi"],
     faq: [
       {
@@ -257,7 +257,7 @@ export const articles: Article[] = [
         ]
       }
     ],
-    relatedServiceSlugs: ["otomatik-sulama-sistemleri", "peyzaj-tasarim-ve-uygulama", "bahce-bakimi"],
+    relatedServiceSlugs: [],
     relatedArticleSlugs: ["ankara-iklimine-uygun-bahce-planlama", "rulo-cim-uygulamasi-oncesi-ve-sonrasi"],
     faq: [
       {
@@ -329,7 +329,7 @@ export const articles: Article[] = [
         ]
       }
     ],
-    relatedServiceSlugs: ["bahce-bakimi", "bahce-duzenleme", "otomatik-sulama-sistemleri"],
+    relatedServiceSlugs: [],
     relatedArticleSlugs: ["ankara-iklimine-uygun-bahce-planlama", "peyzaj-maliyetini-etkileyen-faktorler"],
     faq: [
       {
@@ -398,7 +398,7 @@ export const articles: Article[] = [
         ]
       }
     ],
-    relatedServiceSlugs: ["peyzaj-tasarim-ve-uygulama", "bahce-duzenleme", "sert-zemin-ve-dogal-tas"],
+    relatedServiceSlugs: [],
     relatedArticleSlugs: ["ankara-iklimine-uygun-bahce-planlama", "otomatik-sulama-sistemi-nasil-planlanir"],
     faq: [
       {

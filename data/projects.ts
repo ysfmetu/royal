@@ -1,3 +1,5 @@
+import { MediaCategorySlug } from "./media-categories";
+
 export type ProjectType =
   | "Villa Bahçesi"
   | "Bahçe Yenileme"
@@ -20,6 +22,7 @@ export interface ProjectGalleryImage {
   alt: string;
   width?: number;
   height?: number;
+  categories: MediaCategorySlug[];
 }
 
 export interface ProjectHighlight {
@@ -40,6 +43,7 @@ export interface ProjectVideo {
   width: number;
   height: number;
   duration?: number;
+  categories: MediaCategorySlug[];
 }
 
 export interface Project {
@@ -80,9 +84,7 @@ export const projects: Project[] = [
     "location": "Çankaya, Ankara",
     "projectType": "Peyzaj Tasarım ve Uygulama",
     "category": "Peyzaj Tasarım ve Uygulama",
-    "serviceSlugs": [
-      "peyzaj-tasarim-ve-uygulama"
-    ],
+    "serviceSlugs": [],
     "coverImage": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-1.jpeg",
     "image": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-1.jpeg",
     "imageAlt": "Çankaya Bahçe Yenileme peyzaj uygulaması",
@@ -90,43 +92,53 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-1.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 1"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 1",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-2.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 2"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 2",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-3.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 3"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 3",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-4.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 4"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 4",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-5.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 5"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 5",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-6.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 6"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 6",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-7.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 7"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 7",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-8.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 8"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 8",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-9.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 9"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 9",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-bahce-yenileme/cankaya-bahce-yenileme-10.jpeg",
-        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 10"
+        "alt": "Çankaya Bahçe Yenileme projesi detay görünümü 10",
+        "categories": []
       }
     ],
     "highlights": [
@@ -165,7 +177,7 @@ export const projects: Project[] = [
     "projectType": "Peyzaj Tasarım ve Uygulama",
     "category": "Peyzaj Tasarım ve Uygulama",
     "serviceSlugs": [
-      "peyzaj-tasarim-ve-uygulama"
+      "yuzme-havuzu"
     ],
     "coverImage": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-1.jpeg",
     "image": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-1.jpeg",
@@ -174,35 +186,43 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-1.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 1"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 1",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-2.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 2"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 2",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-3.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 3"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 3",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-4.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 4"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 4",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-5.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 5"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 5",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-6.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 6"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 6",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-7.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 7"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 7",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-havuz-ve-cevre-duzenleme/cankaya-havuz-ve-cevre-duzenleme-8.jpeg",
-        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 8"
+        "alt": "Çankaya Havuz ve Çevre Düzenleme projesi detay görünümü 8",
+        "categories": []
       }
     ],
     "videos": [
@@ -213,7 +233,8 @@ export const projects: Project[] = [
         "description": "Havuz ve çevre düzenlemesinin tamamlanmış halinden bir görünüm.",
         "width": 1920,
         "height": 1080,
-        "duration": 51.345
+        "duration": 51.345,
+        "categories": []
       }
     ],
     "highlights": [
@@ -251,9 +272,7 @@ export const projects: Project[] = [
     "location": "Çankaya, Ankara",
     "projectType": "Peyzaj Tasarım ve Uygulama",
     "category": "Peyzaj Tasarım ve Uygulama",
-    "serviceSlugs": [
-      "peyzaj-tasarim-ve-uygulama"
-    ],
+    "serviceSlugs": [],
     "coverImage": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-1.jpeg",
     "image": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-1.jpeg",
     "imageAlt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  peyzaj uygulaması",
@@ -261,39 +280,48 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-1.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 1"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 1",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-2.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 2"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 2",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-3.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 3"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 3",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-4.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 4"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 4",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-5.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 5"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 5",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-6.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 6"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 6",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-7.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 7"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 7",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-8.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 8"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 8",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-yuruyus-yolu-bakim/cankaya-yuruyus-yolu-bakim-9.jpeg",
-        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 9"
+        "alt": "Çankaya Yürüyüş Yolu ve Bahçe Bakımı  projesi detay görünümü 9",
+        "categories": []
       }
     ],
     "highlights": [
@@ -332,7 +360,8 @@ export const projects: Project[] = [
     "projectType": "Peyzaj Tasarım ve Uygulama",
     "category": "Peyzaj Tasarım ve Uygulama",
     "serviceSlugs": [
-      "peyzaj-tasarim-ve-uygulama"
+      "dis-cephe",
+      "kilit-tasi"
     ],
     "coverImage": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-1.jpeg",
     "image": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-1.jpeg",
@@ -341,55 +370,68 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-1.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 1"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 1",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-2.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 2"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 2",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-3.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 3"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 3",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-4.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 4"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 4",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-5.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 5"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 5",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-6.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 6"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 6",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-7.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 7"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 7",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-8.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 8"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 8",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-9.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 9"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 9",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-10.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 10"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 10",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-11.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 11"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 11",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-12.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 12"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 12",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-dis-cephe-kilit-tasi/cankaya-dis-cephe-kilit-tasi-13.jpeg",
-        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 13"
+        "alt": "Çankaya Dış Cephe Kilit Taşı projesi detay görünümü 13",
+        "categories": []
       }
     ],
     "highlights": [
@@ -428,7 +470,7 @@ export const projects: Project[] = [
     "projectType": "Peyzaj Tasarım ve Uygulama",
     "category": "Peyzaj Tasarım ve Uygulama",
     "serviceSlugs": [
-      "peyzaj-tasarim-ve-uygulama"
+      "yuzme-havuzu"
     ],
     "coverImage": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-1.jpeg",
     "image": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-1.jpeg",
@@ -437,35 +479,43 @@ export const projects: Project[] = [
     "gallery": [
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-1.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 1"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 1",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-2.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 2"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 2",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-3.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 3"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 3",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-4.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 4"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 4",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-5.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 5"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 5",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-6.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 6"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 6",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-7.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 7"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 7",
+        "categories": []
       },
       {
         "src": "/images/projects/cankaya-villa-bahcesi/cankaya-villa-bahcesi-8.jpeg",
-        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 8"
+        "alt": "Çankaya Villa Bahçesi projesi detay görünümü 8",
+        "categories": []
       }
     ],
     "videos": [
@@ -476,7 +526,8 @@ export const projects: Project[] = [
         "description": "Villa bahçesi çevre düzenlemesi uygulaması detayları.",
         "width": 1920,
         "height": 1080,
-        "duration": 27.898
+        "duration": 27.898,
+        "categories": []
       },
       {
         "src": "/videos/projects/cankaya-villa-bahcesi/villa-bahcesi-video-02.mp4",
@@ -485,7 +536,8 @@ export const projects: Project[] = [
         "description": "Villa bahçesi genel peyzaj çalışması görünümü.",
         "width": 1920,
         "height": 1080,
-        "duration": 21.232
+        "duration": 21.232,
+        "categories": []
       },
       {
         "src": "/videos/projects/cankaya-villa-bahcesi/villa-bahcesi-video-03.mp4",
@@ -494,7 +546,8 @@ export const projects: Project[] = [
         "description": "Villanın etrafındaki bitkilendirme ve su öğesi.",
         "width": 1920,
         "height": 1080,
-        "duration": 17.132
+        "duration": 17.132,
+        "categories": []
       }
     ],
     "highlights": [

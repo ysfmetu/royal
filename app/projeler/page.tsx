@@ -83,9 +83,12 @@ export default function ProjectsPage() {
       <section className="bg-white py-12 md:py-16">
         <div className="mx-auto max-w-4xl px-4 text-center md:px-6 lg:px-8">
           <div className="rounded-sm bg-stone-50 p-6 shadow-sm ring-1 ring-stone-100 md:p-8">
-            <p className="text-sm leading-relaxed text-stone-600 md:text-base">
+            <p className="text-sm leading-relaxed text-stone-600 md:text-base mb-6">
               Bu sayfadaki görseller ve proje bilgileri, Royal Peyzaj&apos;ın hizmet yaklaşımını, tasarım dilini ve çalışma prensiplerini detaylandırmak amacıyla hazırlanmış temsilî sunumlardır. Tümüyle gerçek potansiyelleri yansıtan bu sunumlar, tamamlanan projelerimizin fotoğrafları ile periyodik olarak güncellenecektir.
             </p>
+            <Link href="/uygulamalar" className="inline-flex items-center justify-center rounded bg-forest px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest/90">
+              Saha Uygulamaları Galerisine Göz Atın <ChevronRight className="ml-2 h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

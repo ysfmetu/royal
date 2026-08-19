@@ -3,6 +3,7 @@
 import { useState } from "react";
 import ProjectCard from "@/components/ui/ProjectCard";
 import type { Project } from "@/data/projects";
+import { MEDIA_CATEGORIES } from "@/data/media-categories";
 import { cn } from "@/lib/utils";
 
 interface ProjectListProps {
@@ -14,18 +15,20 @@ const ALL_FILTER = "Tümü";
 export default function ProjectList({ initialProjects }: ProjectListProps) {
   const [activeFilter, setActiveFilter] = useState<string>(ALL_FILTER);
 
-  const filters = [
-    ALL_FILTER,
-    "Villa Bahçesi",
-    "Bahçe Yenileme",
-    "Peyzaj Tasarım ve Uygulama",
-    "Sulama ve Çim Uygulaması",
-  ];
+  const filters = [ALL_FILTER, ...MEDIA_CATEGORIES.map(c => c.name)];
 
   const filteredProjects =
     activeFilter === ALL_FILTER
       ? initialProjects
-      : initialProjects.filter((p) => p.projectType === activeFilter);
+      : initialProjects.filter((p) => {
+          const categorySlug = MEDIA_CATEGORIES.find(c => c.name === activeFilter)?.slug;
+          if (!categorySlug) return false;
+          
+          const hasImage = p.gallery.some(img => img.categories.includes(categorySlug));
+          const hasVideo = p.videos?.some(vid => vid.categories.includes(categorySlug));
+          
+          return hasImage || hasVideo;
+        });
 
   return (
     <div className="mx-auto w-full max-w-7xl">
@@ -33,7 +36,7 @@ export default function ProjectList({ initialProjects }: ProjectListProps) {
       <div
         className="mb-12 flex flex-wrap items-center justify-center gap-2 md:gap-3"
         role="group"
-        aria-label="Proje Filtreleri"
+        aria-label="Uygulama Kategorileri"
       >
         {filters.map((filter) => {
           const isActive = activeFilter === filter;
@@ -71,7 +74,7 @@ export default function ProjectList({ initialProjects }: ProjectListProps) {
         <div className="flex min-h-[300px] flex-col items-center justify-center rounded-sm border border-dashed border-stone-200 bg-stone-50 p-8 text-center">
           <p className="text-lg font-medium text-stone-900">Sonuç bulunamadı</p>
           <p className="mt-2 text-sm text-stone-500">
-            Seçtiğiniz kategoriye ait proje bulunmamaktadır. Lütfen başka bir kategori seçin.
+            Seçtiğiniz kategoriye ait onaylı saha içeriği henüz eklenmedi.
           </p>
           <button
             onClick={() => setActiveFilter(ALL_FILTER)}

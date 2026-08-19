@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { ChevronRight, Phone, MessageCircle, MapPin, Tag, Check, Star } from "lucide-react";
+import { MEDIA_CATEGORIES } from "@/data/media-categories";
 import { projects } from "@/data/projects";
 import { services } from "@/data/services";
 import ProjectCard from "@/components/ui/ProjectCard";
@@ -202,7 +203,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             {/* Quick list of services */}
             <div className="mt-8 flex flex-wrap gap-2">
               {projectServices.map((service) => (
-                <span key={service.id} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80 backdrop-blur-sm">
+                <span key={service.slug} className="rounded-full border border-white/20 px-3 py-1 text-xs text-white/80 backdrop-blur-sm">
                   {service.title}
                 </span>
               ))}
@@ -297,17 +298,34 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
             <div className={`grid gap-4 ${project.gallery.length === 1 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'}`}>
               {project.gallery.map((img, index) => (
-                <div 
-                  key={index} 
-                  className={`relative overflow-hidden rounded-sm bg-stone-100 ${project.gallery.length === 1 ? 'aspect-[16/9] w-full max-w-5xl mx-auto' : 'aspect-[4/3] w-full'}`}
-                >
-                  <Image
-                    src={img.src}
-                    alt={img.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover"
-                  />
+                <div key={index} className="flex flex-col gap-3">
+                  <div 
+                    className={`relative overflow-hidden rounded-sm bg-stone-100 ${project.gallery.length === 1 ? 'aspect-[16/9] w-full max-w-5xl mx-auto' : 'aspect-[4/3] w-full'}`}
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                  {img.categories && img.categories.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {img.categories.map((catSlug) => {
+                        const catName = MEDIA_CATEGORIES.find(c => c.slug === catSlug)?.name;
+                        return catName ? (
+                          <Link 
+                            key={catSlug} 
+                            href={`/projeler/kategori/${catSlug}`}
+                            className="rounded-sm bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200 transition-colors"
+                          >
+                            {catName}
+                          </Link>
+                        ) : null;
+                      })}
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -344,10 +362,26 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       Tarayıcınız video etiketini desteklemiyor.
                     </video>
                   </div>
-                  <div className="p-5">
+                  <div className="p-5 flex-1 flex flex-col">
                     <h3 className="mb-2 font-serif text-lg font-semibold text-stone-900">{video.title}</h3>
                     {video.description && (
-                      <p className="text-sm text-stone-600">{video.description}</p>
+                      <p className="text-sm text-stone-600 mb-4">{video.description}</p>
+                    )}
+                    {video.categories && video.categories.length > 0 && (
+                      <div className="mt-auto pt-4 flex flex-wrap gap-1.5">
+                        {video.categories.map((catSlug) => {
+                          const catName = MEDIA_CATEGORIES.find(c => c.slug === catSlug)?.name;
+                          return catName ? (
+                            <Link 
+                              key={catSlug} 
+                              href={`/projeler/kategori/${catSlug}`}
+                              className="rounded-sm bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200 transition-colors"
+                            >
+                              {catName}
+                            </Link>
+                          ) : null;
+                        })}
+                      </div>
                     )}
                   </div>
                 </div>
@@ -367,7 +401,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           />
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projectServices.map((service) => (
-              <ServiceCard key={service.id} service={service} />
+              <ServiceCard key={service.slug} service={service} />
             ))}
           </div>
         </div>

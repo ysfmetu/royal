@@ -13,15 +13,15 @@ export default function ServicesPreview() {
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <SectionHeader
           eyebrow="Hizmetlerimiz"
-          title="Kapsamlı Peyzaj Çözümleri"
-          description="Tasarımdan uygulamaya, bakımdan sulamaya — her adımda yanınızdayız."
+          title="Dış Mekân Uygulamalarımız"
+          description="Yüzme havuzundan yapay kaya ve şelale uygulamalarına, dış cephe çevre düzenlemesinden kilit ve bordür taşına kadar farklı ihtiyaçlara yönelik çözümler sunuyoruz."
           titleClassName="text-stone-900"
         />
 
         {/* Desktop: 3 col grid | Mobile: 2 col grid */}
         <div className="mt-10 grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-3">
           {services.map((service) => (
-            <ServiceCard key={service.id} service={service} />
+            <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
 

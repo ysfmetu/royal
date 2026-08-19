@@ -7,6 +7,8 @@ import { services } from "@/data/services";
 import { projects } from "@/data/projects";
 import { faqItems } from "@/data/faq";
 import { articles } from "@/data/articles";
+import { MEDIA_CATEGORIES } from "@/data/media-categories";
+import { generatedMediaIndex } from "@/data/generated/media-index";
 import { normalizeTurkishSearch } from "@/lib/search";
 
 interface SearchPanelProps {
@@ -15,7 +17,7 @@ interface SearchPanelProps {
 }
 
 interface SearchResult {
-  type: "hizmet" | "proje" | "sss" | "rehber" | "sayfa";
+  type: "hizmet" | "proje" | "sss" | "rehber" | "sayfa" | "kategori";
   title: string;
   description?: string;
   href: string;
@@ -36,9 +38,19 @@ function buildIndex(): SearchResult[] {
     });
   };
 
-  services.forEach((s) =>
-    add("hizmet", s.title, s.shortDescription || s.description, `/hizmetler/${s.slug}`)
-  );
+  services.forEach((s) => {
+    // We append the keywords as a hidden part of the search text
+    const keywords = [
+      s.slug === "yuzme-havuzu" ? "havuz villa havuzu havuz yapımı" : "",
+      s.slug === "selale" ? "dekoratif şelale su öğesi su ogesi" : "",
+      s.slug === "yapay-kaya" ? "dekoratif kaya havuz kayası" : "",
+      s.slug === "dis-cephe" ? "bina çevresi bina cevresi dış alan" : "",
+      s.slug === "kilit-tasi" ? "parke taşı parke tasi zemin taşı" : "",
+      s.slug === "bordur-tasi" ? "bordür bordur kenar taşı" : ""
+    ].join(" ");
+    
+    add("hizmet", s.title, (s.shortDescription || s.description) + " " + keywords, `/hizmetler/${s.slug}`);
+  });
   projects.forEach((p) =>
     add("proje", p.title, p.location + " · " + p.projectType, `/projeler/${p.slug}`)
   );
@@ -48,6 +60,13 @@ function buildIndex(): SearchResult[] {
   faqItems.forEach((f) =>
     add("sss", f.question, f.answer.slice(0, 100) + "…", "/#sss")
   );
+  
+  MEDIA_CATEGORIES.forEach((c) => {
+    const hasContent = generatedMediaIndex.some(m => m.categories.includes(c.slug));
+    if (hasContent) {
+      add("kategori", c.name, c.description, `/projeler/kategori/${c.slug}`);
+    }
+  });
   
   // Basic Pages
   const pages = [
@@ -72,6 +91,7 @@ const TYPE_LABELS: Record<string, string> = {
   rehber: "Peyzaj Rehberi",
   sayfa: "Sayfa",
   sss: "Sık Sorulan Soru",
+  kategori: "Uygulama Kategorisi",
 };
 
 export default function SearchPanel({ isOpen, onClose }: SearchPanelProps) {
