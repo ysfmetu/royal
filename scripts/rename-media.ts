@@ -41,7 +41,6 @@ function renameInvalidFiles() {
 
       const ext = path.extname(file);
       const baseName = path.basename(file, ext);
-      const isJson = ext.toLowerCase() === '.json';
 
       // Slugify the basename
       const safeBaseName = slugify(baseName);

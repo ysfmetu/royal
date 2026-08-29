@@ -118,7 +118,7 @@ async function generateMediaIndex() {
       const parsedJsons = existingJsons.map(p => {
         try {
           return JSON.parse(fs.readFileSync(p, 'utf8'));
-        } catch (_e) {
+        } catch {
           console.error(`❌ Invalid JSON in file: ${p}`);
           hasError = true;
           return null;

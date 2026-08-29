@@ -56,3 +56,6 @@ docs/real-image-inventory.md
 docs/post-integration-visual-qa.md
 docs/video-integration-report.md
 docs/published-image-audit.md
+
+.env*
+!.env.example

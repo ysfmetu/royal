@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import MobileContactBar from "@/components/layout/MobileContactBar";
 
 import { siteConfig } from "@/config/site";
 
@@ -112,12 +109,7 @@ export default function RootLayout({
         />
       </head>
       <body className={`${inter.className} antialiased`}>
-        <Header />
         <main id="main-content">{children}</main>
-        <Footer />
-        {/* Extra padding for mobile contact bar */}
-        <div className="h-14 lg:hidden" aria-hidden="true" />
-        <MobileContactBar />
       </body>
     </html>
   );
